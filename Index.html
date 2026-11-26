@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIAC ÚNICO - Sistema Integrado de Atención a Clientes</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 11px;
+        }
+
+        body {
+            background-color: #dcdcdc;
+            color: #000;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        /* Top IE Compatibility Bar */
+        .ie-banner {
+            background-color: #f3f3f3;
+            color: #333;
+            font-size: 11px;
+            padding: 3px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .ie-btn {
+            background: #ffffff;
+            border: 1px solid #777;
+            padding: 1px 8px;
+            font-size: 11px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        /* Top Header */
+        .header-red {
+            background: linear-gradient(to bottom, #e31212, #aa0000);
+            color: white;
+            padding: 4px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #800000;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-circle {
+            background-color: white;
+            color: #d32f2f;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            border: 2px solid #fff;
+        }
+
+        .header-title-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-title-text h1 {
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .header-title-text span {
+            font-size: 10px;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+
+        .header-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 3px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .session-info {
+            font-size: 10px;
+            opacity: 0.95;
+        }
+
+        .search-bar-top {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 2px;
+        }
+
+        .retencion-badge {
+            background-color: #8b0000;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            border: 1px solid #ff6666;
+        }
+
+        .search-controls {
+            display: flex;
+            align-items: center;
+            background: #e0e0e0;
+            padding: 2px;
+            border-radius: 2px;
+            border: 1px solid #aaa;
+        }
+
+        .search-controls select, .search-controls input {
+            height: 20px;
+            border: 1px solid #999;
+            padding: 0 4px;
+            font-size: 11px;
+        }
+
+        .search-controls input {
+            width: 110px;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .btn-icon {
+            background: #0078d7;
+            color: white;
+            border: none;
+            height: 20px;
+            width: 22px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 2px;
+        }
+
+        .btn-icon:hover {
+            background: #005a9e;
+        }
+
+        /* Top Menu Bar */
+        .top-menu {
+            background: #2b2b2b;
+            display: flex;
+            border-bottom: 1px solid #000;
+        }
+
+        .menu-item {
+            color: #fff;
+            padding: 5px 12px;
+            border-right: 1px solid #444;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: bold;
+        }
+
+        .menu-item:hover {
+            background-color: #444;
+        }
+
+        /* Main Workspace Layout */
+        .main-container {
+            display: flex;
+            height: calc(100vh - 130px);
+            background-color: #f0f0f0;
+        }
+
+        /* Left Panel - Customer Data */
+        .left-panel {
+            width: 320px;
+            background-color: #ffffff;
+            border-right: 2px solid #a0a0a0;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section-header-gray {
+            background: linear-gradient(to bottom, #aaaaaa, #888888);
+            color: white;
+            font-weight: bold;
+            padding: 4px 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            border-bottom: 1px solid #777;
+        }
+
+        /* Customer Info Table */
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+        }
+
+        .info-table td {
+            padding: 3px 6px;
+            border-bottom: 1px solid #e0e0e0;
+            vertical-align: middle;
+        }
+
+        .info-table td.label {
+            font-weight: bold;
+            color: #333;
+            width: 45%;
+            background-color: #fcfcfc;
+        }
+
+        .info-table td.value {
+            color: #000;
+            width: 55%;
+        }
+
+        .link-text {
+            color: #0033cc;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .badge-red {
+            color: #d32f2f;
+            font-weight: bold;
+        }
+
+        /* Right Panel - Account Details & Main Table */
+        .right-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: #ffffff;
+            overflow-x: auto;
+        }
+
+        /* Top Alert Banner */
+        .alert-banner-blue {
+            background-color: #e8f3fb;
+            color: #003399;
+            font-weight: bold;
+            text-align: right;
+            padding: 5px 15px;
+            border-bottom: 1px solid #b2cbe5;
+            font-size: 11px;
+            letter-spacing: 0.2px;
+        }
+
+        /* Tabs inside Right Workspace */
+        .inner-tabs {
+            display: flex;
+            background-color: #cccccc;
+            padding-top: 5px;
+            padding-left: 5px;
+            border-bottom: 1px solid #999;
+        }
+
+        .inner-tab {
+            background: linear-gradient(to bottom, #d8d8d8, #b8b8b8);
+            border: 1px solid #777;
+            border-bottom: none;
+            padding: 5px 14px;
+            margin-right: 2px;
+            font-size: 11px;
+            font-weight: bold;
+            color: #333;
+            cursor: pointer;
+            border-top-left-radius: 3px;
+            border-top-right-radius: 3px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .inner-tab.active {
+            background: #ffffff;
+            color: #000;
+            border-top: 2px solid #0066cc;
+            border-bottom: 1px solid #ffffff;
+            margin-bottom: -1px;
+        }
+
+        /* Forma de Pago Bar */
+        .forma-pago-bar {
+            display: flex;
+            align-items: center;
+            background-color: #f4f4f4;
+            padding: 5px 12px;
+            border-bottom: 1px solid #ccc;
+            font-size: 11px;
+            color: #000;
+        }
+
+        .forma-pago-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-right: 35px;
+        }
+
+        .filter-section {
+            padding: 5px 12px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #bbb;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-section input {
+            border: 1px solid #999;
+            padding: 2px 6px;
+            width: 210px;
+            font-size: 11px;
+        }
+
+        /* Grid Table Main */
+        .data-table-container {
+            flex: 1;
+            overflow: auto;
+            background-color: #fff;
+        }
+
+        .grid-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .grid-table th {
+            background: linear-gradient(to bottom, #bebebe, #9e9e9e);
+            color: #333;
+            font-weight: bold;
+            border: 1px solid #888;
+            padding: 4px 6px;
+            text-align: center;
+        }
+
+        .grid-table td {
+            border: 1px solid #ccc;
+            padding: 4px 6px;
+            text-align: center;
+        }
+
+        .grid-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .grid-table tr:hover {
+            background-color: #e8f4fc;
+        }
+
+        .action-link {
+            color: #0033cc;
+            text-decoration: underline;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .action-link:hover {
+            color: #cc0000;
+        }
+
+        .footer-summary {
+            padding: 8px 15px;
+            background-color: #eaeaea;
+            border-top: 1px solid #ccc;
+            text-align: right;
+            font-weight: bold;
+            font-size: 12px;
+            color: #003399;
+        }
+
+        /* Bottom Tab Bar */
+        .bottom-nav {
+            background: #d4d4d4;
+            border-top: 1px solid #a0a0a0;
+            display: flex;
+            align-items: center;
+            height: 30px;
+            padding: 0 5px;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            background: linear-gradient(to bottom, #f0f0f0, #d0d0d0);
+            border: 1px solid #999;
+            border-bottom: none;
+            padding: 4px 10px;
+            margin-right: 2px;
+            font-size: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            background: #ffffff;
+            border-top: 2px solid #0066cc;
+        }
+
+        /* MODAL STYLES (REGISTRO DOCUMENTO DE AJUSTE) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.4);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .modal-window {
+            width: 820px;
+            max-width: 95vw;
+            background-color: #f0f0f0;
+            border: 2px solid #003366;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            max-height: 95vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            background: linear-gradient(to bottom, #3a77a2, #21517a);
+            color: white;
+            padding: 6px 10px;
+            font-weight: bold;
+            font-size: 12px;
+            text-align: center;
+            letter-spacing: 0.5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-close-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .modal-body {
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .panel-box {
+            border: 1px solid #003399;
+            background-color: #fff;
+            padding: 6px;
+            border-radius: 2px;
+        }
+
+        .top-info-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .top-info-item span.val {
+            color: #000;
+            font-weight: bold;
+        }
+
+        .top-info-item span.lbl {
+            color: #003399;
+        }
+
+        .filter-boxes {
+            display: flex;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .sub-box {
+            border: 1px dashed #ff6600;
+            padding: 6px;
+            flex: 1;
+            background-color: #fefefe;
+        }
+
+        .sub-box-title {
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .field-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+
+        .field-row label {
+            font-size: 10px;
+            color: #333;
+        }
+
+        .field-row select, .field-row input[type="text"] {
+            border: 1px solid #7a9cd3;
+            padding: 1px 3px;
+            font-size: 10px;
+        }
+
+        /* Modal Table */
+        .modal-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 4px;
+        }
+
+        .modal-table th {
+            background: linear-gradient(to bottom, #b5d1f5, #8cb5e5);
+            color: #002266;
+            border: 1px solid #7097cf;
+            padding: 3px;
+            font-size: 10px;
+            text-align: center;
+        }
+
+        .modal-table td {
+            border: 1px solid #a3c0e8;
+            padding: 3px;
+            font-size: 10px;
+        }
+
+        .modal-table input[type="text"] {
+            width: 100%;
+            border: 1px solid #ccc;
+            font-size: 10px;
+            padding: 1px;
+        }
+
+        .modal-table select {
+            width: 100%;
+            border: 1px solid #ccc;
+            font-size: 10px;
+        }
+
+        .section-subtitle {
+            background-color: #dbe7f7;
+            color: #003399;
+            font-weight: bold;
+            padding: 2px 4px;
+            border-bottom: 1px solid #a3c0e8;
+            margin-bottom: 4px;
+            font-size: 11px;
+        }
+
+        .form-grid-notes {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 4px;
+            align-items: center;
+            font-size: 10px;
+        }
+
+        .form-grid-notes label {
+            color: #003399;
+            font-weight: bold;
+            text-align: right;
+            padding-right: 5px;
+        }
+
+        .form-grid-notes input, .form-grid-notes select {
+            border: 1px solid #a3c0e8;
+            padding: 2px 4px;
+            width: 100%;
+            font-size: 10px;
+        }
+
+        /* TOOLTIP HOVER HELPER STYLES */
+        .field-help-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 4px;
+        }
+
+        .info-hover-icon {
+            color: #d32f2f;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        .info-tooltip-box {
+            visibility: hidden;
+            width: 250px;
+            background-color: #1e1e1e;
+            color: #fff;
+            text-align: left;
+            border-radius: 4px;
+            padding: 6px 8px;
+            position: absolute;
+            z-index: 10050;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0px 3px 8px rgba(0,0,0,0.4);
+            font-size: 10px;
+            font-weight: normal;
+            line-height: 1.3;
+            border: 1px solid #ffcc00;
+            opacity: 0;
+            transition: opacity 0.2s ease-in-out;
+            pointer-events: none;
+        }
+
+        .field-help-container:hover .info-tooltip-box,
+        .info-hover-icon:hover + .info-tooltip-box {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .red-note {
+            color: #cc0000;
+            font-weight: bold;
+            font-size: 10px;
+            margin-bottom: 4px;
+        }
+
+        .modal-footer {
+            background-color: #e4e4e4;
+            padding: 6px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            border-top: 1px solid #bbb;
+        }
+
+        .btn-silver {
+            background: linear-gradient(to bottom, #ffffff, #dcdcdc);
+            border: 1px solid #707070;
+            padding: 3px 20px;
+            font-weight: bold;
+            color: #003366;
+            cursor: pointer;
+            border-radius: 2px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .btn-silver:hover {
+            background: linear-gradient(to bottom, #f0f0f0, #c8c8c8);
+        }
+
+        .btn-silver:active {
+            background: #b0b0b0;
+        }
+
+        /* SubConcepto Modal */
+        .submodal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.4);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+
+        .submodal-window {
+            width: 650px;
+            max-width: 90vw;
+            background-color: #f0f4f9;
+            border: 2px solid #003366;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Utility */
+        .txt-right { text-align: right; }
+        .txt-center { text-align: center; }
+        .flex-align { display: flex; align-items: center; gap: 4px; }
+    </style>
+</head>
+<body>
+
+    <!-- TOP IE COMPATIBILITY BANNER -->
+    <div class="ie-banner">
+        <span>Se encuentra en modo de Internet Explorer. La mayoría de las páginas funcionan mejor en Microsoft Edge. <button class="ie-btn">Abrir en Microsoft Edge</button></span>
+        <span style="cursor: pointer; font-size: 11px;">Más información <i class="fa-solid fa-xmark"></i></span>
+    </div>
+
+    <!-- TOP HEADER -->
+    <header class="header-red">
+        <div class="header-brand">
+            <div class="logo-circle">Claro</div>
+            <div class="header-title-text">
+                <h1>SIAC ÚNICO</h1>
+                <span>SISTEMA INTEGRADO DE ATENCIÓN A CLIENTES</span>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <div class="user-info">
+                <i class="fa-solid fa-user"></i>
+                <span>E890053 - JUAN CARLOS PEREZ LOPEZ</span>
+                <i class="fa-solid fa-caret-down"></i>
+                <i class="fa-solid fa-desktop" style="margin-left: 5px;"></i>
+                <span>16</span>
+            </div>
+            <div class="session-info">
+                Session ID: <b>20261030101005596001</b> &nbsp;&nbsp; <span id="clock-display">30/10/2026 12:56:43 p.m.</span>
+            </div>
+            <div class="search-bar-top">
+                <div class="retencion-badge">
+                    <i class="fa-solid fa-gear"></i> Retención Móvil
+                </div>
+                <div class="search-controls">
+                    <select>
+                        <option>Teléfono</option>
+                    </select>
+                    <input type="text" value="987654321">
+                    <button class="btn-icon" title="Buscar"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    <button class="btn-icon" style="background:#666;" title="Limpiar"><i class="fa-solid fa-tag"></i></button>
+                    <button class="btn-icon" style="background:#666;" title="Opciones"><i class="fa-solid fa-bars"></i></button>
+                    <button class="btn-icon" style="background:#d32f2f;" title="Notificaciones"><i class="fa-solid fa-bell"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- TOP NAVIGATION MENU -->
+    <nav class="top-menu">
+        <div class="menu-item">Transacciones por Servicio <i class="fa-solid fa-plus" style="font-size:9px;"></i></div>
+        <div class="menu-item">Transacciones por Cuenta <i class="fa-solid fa-plus" style="font-size:9px;"></i></div>
+        <div class="menu-item">Gestión de Casos <i class="fa-solid fa-plus" style="font-size:9px;"></i></div>
+        <div class="menu-item">Enlaces <i class="fa-solid fa-plus" style="font-size:9px;"></i></div>
+        <div class="menu-item">Consultas <i class="fa-solid fa-plus" style="font-size:9px;"></i></div>
+        <div class="menu-item">Reclamos SGA y No Cliente <i class="fa-solid fa-plus" style="font-size:9px;"></i></div>
+    </nav>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="main-container">
+
+        <!-- LEFT PANEL: CUSTOMER INFORMATION -->
+        <aside class="left-panel">
+            <div class="section-header-gray">
+                <i class="fa-solid fa-user"></i> Datos del Cliente - Postpago
+            </div>
+
+            <table class="info-table">
+                <tr>
+                    <td class="label">Cliente</td>
+                    <td class="value" style="display:flex; justify-content:space-between; align-items:center;">
+                        CARLOS ALBERTO SILVA MUCHO <button style="padding:0 3px; font-size:9px;">...</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label">Contacto</td>
+                    <td class="value">CARLOS ALBERTO SILVA MUCHO</td>
+                </tr>
+                <tr>
+                    <td class="label">DNI/RUC</td>
+                    <td class="value">10000000</td>
+                </tr>
+                <tr>
+                    <td class="label">Cuenta</td>
+                    <td class="value">1.0980</td>
+                </tr>
+                <tr>
+                    <td class="label">Producto</td>
+                    <td class="value">PostPago - Telefonía Móvil</td>
+                </tr>
+                <tr>
+                    <td class="label">Representante Legal</td>
+                    <td class="value">CARLOS ALBERTO SILVA ROSALES</td>
+                </tr>
+                <tr>
+                    <td class="label">ID</td>
+                    <td class="value link-text">99887766</td>
+                </tr>
+                <tr>
+                    <td class="label">Tel. Referencia 1</td>
+                    <td class="value link-text">987654321</td>
+                </tr>
+                <tr>
+                    <td class="label">Email</td>
+                    <td class="value" style="font-size: 10px;">CARLOS.SILVA.EJEMPLO@GMAIL.COM</td>
+                </tr>
+                <tr>
+                    <td class="label">Segmento</td>
+                    <td class="value link-text">C</td>
+                </tr>
+                <tr>
+                    <td class="label">Full Claro Emp.</td>
+                    <td class="value">-</td>
+                </tr>
+                <tr>
+                    <td class="label">Full Claro</td>
+                    <td class="value badge-red">No cumple requisito</td>
+                </tr>
+                <tr>
+                    <td class="label">APP MI CLARO:</td>
+                    <td class="value">
+                        <input type="checkbox" checked disabled> <b>Versión:</b> 6.5.1&nbsp;&nbsp;&nbsp;&nbsp;<b>Fecha última transacción:</b> 04/10/2026
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label">Acepta Contenido Publicitario</td>
+                    <td class="value" style="display:flex; justify-content:space-between; align-items:center;">
+                        NO <button style="padding:0 3px; font-size:9px;">...</button>
+                    </td>
+                </tr>
+            </table>
+
+            <div class="section-header-gray">
+                <i class="fa-solid fa-house"></i> Domicilio de Facturación
+            </div>
+
+            <table class="info-table">
+                <tr>
+                    <td class="label">Calle</td>
+                    <td class="value">AV. LA MARINA 1234</td>
+                </tr>
+                <tr>
+                    <td class="label">Urb. / Ref.</td>
+                    <td class="value">SAN MIGUEL - LIMA</td>
+                </tr>
+                <tr>
+                    <td class="label">Código Postal</td>
+                    <td class="value">-</td>
+                </tr>
+            </table>
+        </aside>
+
+        <!-- RIGHT PANEL: STATEMENT OF ACCOUNT & ADJUSTMENTS -->
+        <main class="right-panel">
+
+            <!-- ALERT BANNER -->
+            <div class="alert-banner-blue">
+                [ALERTA DE FALLA]: CLARO VIDEO - INCONVENIENTES CON LA REPRODUCCIÓN DE LIGA 1 MAX M
+            </div>
+
+            <!-- TABS -->
+            <div class="inner-tabs">
+                <div class="inner-tab"><i class="fa-solid fa-address-card"></i> Datos de la Cuenta</div>
+                <div class="inner-tab"><i class="fa-solid fa-phone"></i> Datos del Servicio</div>
+                <div class="inner-tab"><i class="fa-solid fa-file-invoice"></i> Datos de Facturación</div>
+                <div class="inner-tab active"><i class="fa-solid fa-dollar-sign"></i> Estado de Cuenta</div>
+            </div>
+
+            <!-- FORMA DE PAGO BAR -->
+            <div class="forma-pago-bar">
+                <div class="forma-pago-item">
+                    <b>Forma de Pago</b>
+                    <span>Contado</span>
+                    <button style="padding: 0 4px; font-size: 9px; cursor: pointer;">...</button>
+                </div>
+                
+                <div class="forma-pago-item">
+                    <b>Monto de Disputa</b>
+                    <span>0.00</span>
+                    <button style="padding: 0 4px; font-size: 9px; cursor: pointer;">...</button>
+                </div>
+
+                <div class="forma-pago-item">
+                    <b>Deuda Castigada de Cliente</b>
+                    <span>0.00</span>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <label><b>Filtrar :</b></label>
+                <input type="text" placeholder="Filtrar">
+            </div>
+
+            <div class="data-table-container">
+                <table class="grid-table">
+                    <thead>
+                        <tr>
+                            <th>Nro <i class="fa-solid fa-sort" style="font-size: 9px; opacity:0.7;"></i></th>
+                            <th>Detalle <i class="fa-solid fa-sort" style="font-size: 9px; opacity:0.7;"></i></th>
+                            <th>Documento <i class="fa-solid fa-sort" style="font-size: 9px; opacity:0.7;"></i></th>
+                            <th>Registro de Ajuste <i class="fa-solid fa-sort" style="font-size: 9px; opacity:0.7;"></i></th>
+                            <th>Descripción Pago <i class="fa-solid fa-sort" style="font-size: 9px; opacity:0.7;"></i></th>
+                            <th>Fec Registro <i class="fa-solid fa-sort" style="font-size: 9px; opacity:0.7;"></i></th>
+                            <th>Fec Emisión <i class="fa-solid fa-sort" style="font-size: 9px; opacity:0.7;"></i></th>
+                            <th>Fec Venc <i class="fa-solid fa-sort" style="font-size: 9px; opacity:0.7;"></i></th>
+                            <th>Cargo <i class="fa-solid fa-sort" style="font-size: 9px; opacity:0.7;"></i></th>
+                            <th>Abono <i class="fa-solid fa-sort" style="font-size: 9px; opacity:0.7;"></i></th>
+                            <th>Importe Pendiente <i class="fa-solid fa-sort" style="font-size: 9px; opacity:0.7;"></i></th>
+                            <th>Monto Reclamado <i class="fa-solid fa-sort" style="font-size: 9px; opacity:0.7;"></i></th>
+                            <th>Saldo <i class="fa-solid fa-sort" style="font-size: 9px; opacity:0.7;"></i></th>
+                        </tr>
+                    </thead>
+                    <tbody id="statementTableBody">
+                        <tr>
+                            <td>7</td>
+                            <td>Factura</td>
+                            <td class="link-text">SB02-0294014738</td>
+                            <td><span class="action-link" onclick="openAdjustmentModal('SB02-0294014738', '39.95')">Realizar Ajuste</span></td>
+                            <td>Facturacion Ciclo:22</td>
+                            <td>22/06/2026<br>12:00:00 a.m.</td>
+                            <td>22/06/2026<br>12:00:00 a.m.</td>
+                            <td>10/07/2026</td>
+                            <td>39.95</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>39.95</td>
+                        </tr>
+                        <tr>
+                            <td>8</td>
+                            <td>PAGO</td>
+                            <td>000981707448</td>
+                            <td>-</td>
+                            <td>OLC Pago - Red Digital</td>
+                            <td>11/07/2026<br>09:01:13 a.m.</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>0</td>
+                            <td>39.95</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0.00</td>
+                        </tr>
+                        <tr>
+                            <td>9</td>
+                            <td>Factura</td>
+                            <td class="link-text">SB02-0300323218</td>
+                            <td><span class="action-link" onclick="openAdjustmentModal('SB02-0300323218', '39.95')">Realizar Ajuste</span></td>
+                            <td>Facturacion Ciclo:22</td>
+                            <td>22/07/2026<br>12:00:00 a.m.</td>
+                            <td>22/07/2026<br>12:00:00 a.m.</td>
+                            <td>10/08/2026</td>
+                            <td>39.95</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>39.95</td>
+                        </tr>
+                        <tr>
+                            <td>10</td>
+                            <td>PAGO</td>
+                            <td>001010873996</td>
+                            <td>-</td>
+                            <td>OLC Pago - BANCO CREDITO</td>
+                            <td>20/08/2026<br>06:15:59 a.m.</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>0</td>
+                            <td>39.95</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0.00</td>
+                        </tr>
+                        <tr>
+                            <td>11</td>
+                            <td>Factura</td>
+                            <td class="link-text">SB02-0306345611</td>
+                            <td><span class="action-link" onclick="openAdjustmentModal('SB02-0306345611', '32.87')">Realizar Ajuste</span></td>
+                            <td>Facturación Ciclo:22</td>
+                            <td>22/08/2026<br>12:00:00 a.m.</td>
+                            <td>22/08/2026<br>12:00:00 a.m.</td>
+                            <td>10/09/2026</td>
+                            <td>32.87</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>32.87</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="footer-summary">
+                <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px; margin-bottom: 10px; font-size: 12px; color: #000;">
+                    <div>Deuda No Vencida: <span class="link-text" style="font-weight: bold; font-size: 13px;">57.67</span></div>
+                    <div>Deuda Vencida: <span class="link-text" style="font-weight: bold; font-size: 13px;">0.00</span></div>
+                    <div style="border-top: 1px solid #000; width: 140px; text-align: right; padding-top: 2px;">
+                        <b>Deuda Total: 57.67</b>
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-start; padding-top: 6px; border-top: 1px solid #d0d0d0;">
+                    <button class="btn-silver" style="font-size: 10px; padding: 2px 6px;">Ampliar E.C.</button>
+                    <button class="btn-silver" style="font-size: 10px; padding: 2px 6px;">Compromiso de Pago</button>
+                    <button class="btn-silver" style="font-size: 10px; padding: 2px 6px;">Estado Cuenta LDI</button>
+                    <button class="btn-silver" style="font-size: 10px; padding: 2px 6px;">Consulta Deuda por Nro.Documento</button>
+                    <button class="btn-silver" style="font-size: 10px; padding: 2px 6px; opacity: 0.7;">Consulta Cuotas de Equipo</button>
+                    <button class="btn-silver" style="font-size: 10px; padding: 2px 6px; opacity: 0.7;">Consulta de Cobranzas Diferidas</button>
+                    <button class="btn-silver" style="font-size: 10px; padding: 2px 6px; opacity: 0.7;">Cuota de Refinanciamiento</button>
+                    <button class="btn-silver" style="font-size: 10px; padding: 2px 6px;">Consulta Cuotas de Accesorio</button>
+                    <button class="btn-silver" style="font-size: 10px; padding: 2px 6px;">Resumen Estado de Cuenta</button>
+                </div>
+            </div>
+        </main>
+
+    </div>
+
+    <!-- BOTTOM TAB NAVIGATION -->
+    <div class="bottom-nav">
+        <div class="tab-btn"><i class="fa-solid fa-address-card"></i> Validación de Identidad</div>
+        <div class="tab-btn active"><i class="fa-solid fa-table-cells"></i> Registro de Ajustes</div>
+        <div class="tab-btn"><i class="fa-solid fa-table-cells"></i> Consulta HLR</div>
+        <div class="tab-btn"><i class="fa-solid fa-table-cells"></i> Migracion Plan</div>
+        <div class="tab-btn"><i class="fa-solid fa-table-cells"></i> Triacion</div>
+        <div class="tab-btn"><i class="fa-solid fa-table-cells"></i> Descartes AT</div>
+        <div class="tab-btn"><i class="fa-solid fa-table-cells"></i> Interacción</div>
+    </div>
+
+
+    <!-- MODAL / VENTANA EMERGENTE: REGISTRO DOCUMENTO DE AJUSTE -->
+    <div class="modal-overlay" id="adjustmentModal">
+        <div class="modal-window">
+            
+            <div class="modal-header">
+                <span>REGISTRO DOCUMENTO DE AJUSTE</span>
+                <button class="modal-close-btn" onclick="closeAdjustmentModal()">✕</button>
+            </div>
+
+            <div class="modal-body">
+                
+                <!-- TOP HEADER DATA -->
+                <div class="panel-box">
+                    <div class="top-info-grid">
+                        <div class="top-info-item"><span class="lbl">Nº Servicio:</span> <span class="val">987654321</span></div>
+                        <div class="top-info-item"><span class="lbl">Tipo de Cliente:</span> <span class="val">Consumer</span></div>
+                        <div class="top-info-item"><span class="lbl">Contacto:</span> <span class="val">CARLOS ALBERTO SILVA ROSALES</span></div>
+                        <div class="top-info-item"><span class="lbl">customer_id:</span> <span class="val">99887766</span></div>
+                    </div>
+                </div>
+
+                <!-- FILTER OPTIONS -->
+                <div class="panel-box">
+                    <div class="field-row">
+                        <label style="width: 90px; font-weight: bold; color: #003399;">Tipo doc. Ref:</label>
+                        <select style="width: 140px;">
+                            <option>Recibo</option>
+                            <option>Factura</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-boxes">
+                        <!-- Box 1 -->
+                        <div class="sub-box">
+                            <div class="sub-box-title">
+                                <input type="radio" name="filter_type" checked id="rad1">
+                                <label for="rad1">Por documento</label>
+                            </div>
+                            <div class="field-row">
+                                <label style="width: 90px;">Nro. Documento:</label>
+                                <input type="text" id="modalDocNum" value="SB02-0316031931" readonly style="background:#eee; width: 140px;">
+                            </div>
+                        </div>
+
+                        <!-- Box 2 -->
+                        <div class="sub-box">
+                            <div class="sub-box-title">
+                                <input type="radio" name="filter_type" id="rad2">
+                                <label for="rad2">Por periodo</label>
+                            </div>
+                            <div class="field-row">
+                                <label>Año:</label>
+                                <select><option>-- Seleccionar --</option><option>2026</option></select>
+                                <label style="margin-left:5px;">Mes:</label>
+                                <select><option>-- Seleccionar --</option><option>Octubre</option></select>
+                                <button class="btn-silver" style="padding: 1px 8px; margin-left: 5px;">Buscar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="field-row" style="margin-top: 6px;">
+                        <label style="width: 90px;">Doc Ref:</label>
+                        <select id="docRefSelect" style="width: 250px;">
+                            <option>SB02-0316031931 - 08/10/2026 - S/.34.95</option>
+                        </select>
+                    </div>
+
+                    <div class="field-row" style="justify-content: space-between;">
+                        <div class="flex-align">
+                            <label style="width: 80px;">Tipo Registro:</label>
+                            <select id="tipoRegistroSelect" style="width: 150px;" onchange="syncTipoRegistro(this.value)">
+                                <option value="">-- Seleccionar --</option>
+                                <option value="Retención">Retención</option>
+                                <option value="Fundado">Fundado</option>
+                                <option value="No Fundado">No Fundado</option>
+                            </select>
+                            <div class="field-help-container">
+                                <i class="fa-solid fa-circle-exclamation info-hover-icon"></i>
+                                <div class="info-tooltip-box" id="tipoRegistroTooltip">
+                                    Pasa el cursor sobre una opción para ver detalles.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex-align" style="gap: 15px;">
+                            <label><input type="checkbox"> Solicitud Anticipada de Reclamos (SAR)</label>
+                            <label><input type="checkbox"> Interés Legal</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TABLE SECTION -->
+                <div class="panel-box">
+                    <div class="section-subtitle">Detalle del Documento:</div>
+                    
+                    <table class="modal-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 25px;"><input type="checkbox"></th>
+                                <th>Concepto</th>
+                                <th><input type="checkbox"> Ajustar Documento<br>Importe</th>
+                                <th>Importe a ajustar</th>
+                                <th>IGV</th>
+                                <th>Importe a ajustar con IGV</th>
+                                <th>Motivo</th>
+                                <th><input type="checkbox"> Aplicar a Todos<br>Área a imputar</th>
+                                <th>Responsable</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="checkbox"></td>
+                                <td>Cargos Fijos</td>
+                                <td class="txt-right">59.23</td>
+                                <td><input type="text" id="impAjustar_0" value="0.00" class="txt-right" readonly style="background:#eee;"></td>
+                                <td><input type="text" id="igv_0" value="0.00" class="txt-right" readonly style="background:#eee;"></td>
+                                <td>
+                                    <div style="display:flex;">
+                                        <input type="text" id="impConIgv_0" value="0.00" class="txt-right" readonly>
+                                        <button style="padding:0 3px;" onclick="openSubConceptoModal(0, 'Max Ilimitado 69.90', '59.23')">...</button>
+                                    </div>
+                                </td>
+                                <td>
+                                    <select id="motivo_0" onchange="updateAreaImputar(0)">
+                                        <option>-- Seleccionar --</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <select id="area_0">
+                                        <option>-- Seleccionar --</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <div style="display:flex;">
+                                        <input type="text" style="width: 100%;">
+                                        <button style="padding:0 3px;">...</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox"></td>
+                                <td>Otros Cargos y Abonos</td>
+                                <td class="txt-right">15.00</td>
+                                <td><input type="text" id="impAjustar_1" value="0.00" class="txt-right" readonly style="background:#eee;"></td>
+                                <td><input type="text" id="igv_1" value="0.00" class="txt-right" readonly style="background:#eee;"></td>
+                                <td>
+                                    <div style="display:flex;">
+                                        <input type="text" id="impConIgv_1" value="0.00" class="txt-right" readonly>
+                                        <button style="padding:0 3px;" onclick="openSubConceptoModal(1, 'Descuento Cargo Fijo', '15.00')">...</button>
+                                    </div>
+                                </td>
+                                <td>
+                                    <select id="motivo_1" onchange="updateAreaImputar(1)">
+                                        <option>-- Seleccionar --</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <select id="area_1">
+                                        <option>-- Seleccionar --</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <div style="display:flex;">
+                                        <input type="text" style="width: 100%;">
+                                        <button style="padding:0 3px;">...</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox"></td>
+                                <td>Otros Cargos y Abonos</td>
+                                <td class="txt-right">4.57</td>
+                                <td><input type="text" id="impAjustar_2" value="0.00" class="txt-right" readonly style="background:#eee;"></td>
+                                <td><input type="text" id="igv_2" value="0.00" class="txt-right" readonly style="background:#eee;"></td>
+                                <td>
+                                    <div style="display:flex;">
+                                        <input type="text" id="impConIgv_2" value="0.00" class="txt-right" readonly>
+                                        <button style="padding:0 3px;" onclick="openSubConceptoModal(2, 'Reconexión por Morosidad CP', '3.87')">...</button>
+                                    </div>
+                                </td>
+                                <td>
+                                    <select id="motivo_2" onchange="updateAreaImputar(2)">
+                                        <option>-- Seleccionar --</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <select id="area_2">
+                                        <option>-- Seleccionar --</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <div style="display:flex;">
+                                        <input type="text" style="width: 100%;">
+                                        <button style="padding:0 3px;">...</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr style="font-weight: bold; background-color: #f0f4f9;">
+                                <td colspan="2">Total</td>
+                                <td class="txt-right">0.00</td>
+                                <td class="txt-right" id="totalAjustar">0.00</td>
+                                <td class="txt-right" id="totalIgv">0.00</td>
+                                <td class="txt-right" id="totalConIgv">0.00</td>
+                                <td colspan="3"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- NOTES AND JUSTIFICATION FORM -->
+                <div class="panel-box">
+                    <div class="field-row">
+                        <input type="checkbox" checked id="chkEmail">
+                        <label for="chkEmail" style="color: #003399; font-weight: bold;">Enviar constancia por e-mail</label>
+                        <input type="text" value="CARLOS.SILVA.EJEMPLO@GMAIL.COM" style="width: 280px; border: 1px solid #7097cf; padding: 1px 4px;">
+                    </div>
+                    
+                    <div class="red-note">
+                        Notas: Recuerda registrar la justificación de éste ajuste.
+                    </div>
+
+                    <div class="form-grid-notes">
+                        <label>Tipo de Registro:</label>
+                        <div class="field-help-container" style="justify-content: flex-start;">
+                            <input type="text" id="tipoRegistroOutput" readonly style="background:#eee; width: 220px;" placeholder="Seleccione Tipo de Registro arriba...">
+                        </div>
+
+                        <label>Descripción del caso:</label>
+                        <div class="field-help-container">
+                            <input type="text">
+                            <i class="fa-solid fa-circle-exclamation info-hover-icon"></i>
+                            <div class="info-tooltip-box">
+                                Debes detallar el motivo de dolencia de el cliente (P.ej: Cliente no reconoce el cobro de reconexión, suscripción, etc.)
+                            </div>
+                        </div>
+
+                        <label>Descartes realizados:</label>
+                        <div class="field-help-container">
+                            <input type="text">
+                            <i class="fa-solid fa-circle-exclamation info-hover-icon"></i>
+                            <div class="info-tooltip-box">
+                                Indicar en qué parte del sistema se verificó que lo que el cliente indica es verdadero (P.ej: interacciones, desuscripción de servicios VAS, IMF, facturación, etc.)
+                            </div>
+                        </div>
+
+                        <label>Medidas correctivas:</label>
+                        <div class="field-help-container">
+                            <input type="text">
+                            <i class="fa-solid fa-circle-exclamation info-hover-icon"></i>
+                            <div class="info-tooltip-box">
+                                Si es desuscripción colocar la fecha de la desuscripción después de la explicación (P.ej: Se realizó la desuscripción del servicio 10/10/2026) y se aplica nota de crédito.
+                            </div>
+                        </div>
+
+                        <label>Número de Reclamo:</label>
+                        <div class="field-help-container">
+                            <input type="text">
+                            <i class="fa-solid fa-circle-exclamation info-hover-icon"></i>
+                            <div class="info-tooltip-box">
+                                No aplica (debe ser escrito, sin abreviaturas)
+                            </div>
+                        </div>
+
+                        <label>Código de llamada:</label>
+                        <div class="field-help-container">
+                            <input type="text">
+                            <i class="fa-solid fa-circle-exclamation info-hover-icon"></i>
+                            <div class="info-tooltip-box">
+                                SN de la llamada
+                            </div>
+                        </div>
+
+                        <label>Canal de Atención:</label>
+                        <select id="canalAtencionSelect">
+                            <option>PA SURQUILLO PC TELECOM</option>
+                            <option>PA TACNA COMSURPE</option>
+                            <option>PA TACNA MAS MOVIL</option>
+                            <option>PA TAHUAMANU SOUTHERN</option>
+                            <option>PA TAMBOPATA RED SUR PLU</option>
+                            <option>PA TARMA INVERSIONES SOL</option>
+                            <option>PA TAYACAJA ALTELCOM</option>
+                            <option>PA TAYACAJA YUPANQUI REY</option>
+                            <option>PA TRUJILLO M&A COMUNICA</option>
+                            <option>PA TUMBES FUTURAMA</option>
+                            <option>PA UCAYALI INVERSIONES M</option>
+                            <option>PA URUBAMBA COBERTURA</option>
+                            <option>PA VENTANILLA DELIMA N.</option>
+                            <option>PA VES PC TELECOM</option>
+                            <option>PA VIRU M&A COMUNICACION</option>
+                            <option>PA VMT PC TELECOM</option>
+                            <option>PA YAULI INVERSIONES SOL</option>
+                            <option>PA ZARUMILLA MAHADI</option>
+                            <option>PASAN ANT DE PUTINA YAEM</option>
+                            <option>PREVENTIVA FIJA</option>
+                            <option>PROCESOS ATC</option>
+                            <option>PROGRAMACIONES</option>
+                            <option>RECUPERACIÓN DE CLIENTES</option>
+                            <option selected>RETENCIÓN</option>
+                            <option>SOLUCION DE RECLAMOS</option>
+                            <option>TELEVENTAS</option>
+                            <option>TIENDA VIRTUAL</option>
+                            <option>UP CROSS SELLING</option>
+                            <option>VERTICALES ADECCO</option>
+                            <option>VERTICALES OVERALL</option>
+                        </select>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn-silver" onclick="saveAdjustment()">Guardar</button>
+                <button class="btn-silver" onclick="closeAdjustmentModal()">Cerrar</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SUBMODAL: SUBCONCEPTO -->
+    <div class="submodal-overlay" id="subConceptoModal">
+        <div class="submodal-window">
+            <div class="modal-header">
+                <span>SubConcepto</span>
+                <button class="modal-close-btn" onclick="closeSubConceptoModal()">✕</button>
+            </div>
+            
+            <div style="padding: 10px;">
+                <button class="btn-silver" style="margin-bottom: 8px;">Agregar</button>
+                
+                <table class="modal-table">
+                    <thead>
+                        <tr>
+                            <th>SubConcepto</th>
+                            <th>Tipo Documento</th>
+                            <th>Importe</th>
+                            <th>Importe a ajustar</th>
+                            <th>IGV</th>
+                            <th>Importe a ajustar con IGV</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td id="subConceptoName">Max Ilimitado 69.90</td>
+                            <td>
+                                <select>
+                                    <option>Nota Credito</option>
+                                </select>
+                            </td>
+                            <td class="txt-right" id="subConceptoMaxImp">59.23</td>
+                            <td><input type="text" id="subImpAjustar" value="0.00" class="txt-right" readonly style="background:#eee;"></td>
+                            <td><input type="text" id="subIgv" value="0.00" class="txt-right" readonly style="background:#eee;"></td>
+                            <td><input type="text" id="subImpConIgv" value="0.00" class="txt-right" oninput="calculateSubConceptoMath(this.value)"></td>
+                        </tr>
+                        <tr style="font-weight: bold; background-color: #e4edf8;">
+                            <td colspan="2" class="txt-center">TOTAL</td>
+                            <td class="txt-right" id="subTotalMax">59.23</td>
+                            <td class="txt-right" id="subTotalAjustar">0.00</td>
+                            <td class="txt-right" id="subTotalIgv">0.00</td>
+                            <td class="txt-right" id="subTotalConIgv">0.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn-silver" onclick="saveSubConcepto()">Guardar</button>
+                <button class="btn-silver" onclick="closeSubConceptoModal()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // LISTAS DE MOTIVOS Y ÁREAS
+        const motivosNoFundado = [
+            "No me aplicaron el descuento ofrecido",
+            "No reconoce cobro por servicio Conexión Smart",
+            "No reconoce cobro por Servicio VAS",
+            "No reconoce cobro por servicios Claro TV y Música",
+            "No reconoce compra de Paquete de Minutos o TV",
+            "No reconoce compra Paquete de Datos",
+            "No reconoce prorrateo",
+            "Otros motivos",
+            "Uso Interno - Recuperación de Cliente"
+        ];
+
+        const motivosFundado = [
+            "Cobro por servicios VAS",
+            "Cobros por servicios Claro TV y Música",
+            "Conexión Smart",
+            "Falla con el Servicio",
+            "Falla con Trx Programadas y Automáticas",
+            "Incumplimiento de Ofrecimiento",
+            "Recarga",
+            "Servicio No Contratado",
+            "Solicitud No Registrada",
+            "Uso Interno - CAE y Canal Empresarial",
+            "Uso Interno - Gobierno",
+            "Uso Interno - Reclamos",
+            "Ventas-123"
+        ];
+
+        const opcionesVas = [
+            "Abaco", "Babbel", "Busuu", "Challenges Arena", "Claro juegos",
+            "CLD GM Cloud Gaming", "Club apps by claro", "Club Ciencia",
+            "Fuze forge", "Gameasy", "Gokids", "Goles L1 Max o Clicnscores",
+            "Había una vez", "Iedukar", "Inglés mágico", "Jenius", "McAfee",
+            "Norton Cykadas", "Onmokids", "Pfl", "Play kids", "Rescatel",
+            "Teatrix", "Tono de Espera", "Zenapp", "Zenit"
+        ];
+
+        const opcionesOtrosMotivos = [
+            "No reconoce cobro por reconexión",
+            "No reconoce tráfico por consumo adicional",
+            "Otros cobros"
+        ];
+
+        let activeRowIndex = 0;
+        let activeDocNumber = '';
+
+        function updateClock() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('es-PE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+            const timeStr = now.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+            document.getElementById('clock-display').innerText = `${dateStr} ${timeStr}`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        function openAdjustmentModal(docNum, totalVal) {
+            activeDocNumber = docNum;
+            document.getElementById('modalDocNum').value = docNum;
+            document.getElementById('docRefSelect').options[0].text = `${docNum} - 08/10/2026 - S/.${totalVal}`;
+            document.getElementById('adjustmentModal').style.display = 'flex';
+        }
+
+        function closeAdjustmentModal() {
+            document.getElementById('adjustmentModal').style.display = 'none';
+        }
+
+        function syncTipoRegistro(val) {
+            document.getElementById('tipoRegistroOutput').value = val;
+            
+            const motivo0 = document.getElementById('motivo_0');
+            const motivo1 = document.getElementById('motivo_1');
+            const motivo2 = document.getElementById('motivo_2');
+            const tooltip = document.getElementById('tipoRegistroTooltip');
+            
+            motivo0.innerHTML = '<option>-- Seleccionar --</option>';
+            motivo1.innerHTML = '<option>-- Seleccionar --</option>';
+            motivo2.innerHTML = '<option>-- Seleccionar --</option>';
+            
+            let sourceList = [];
+            if (val === 'No Fundado') {
+                sourceList = motivosNoFundado;
+                tooltip.innerHTML = "<b>No fundado:</b> Para casos de cobros de reconexión, Servicios VAS o Paquetes de datos.";
+            } else if (val === 'Fundado') {
+                sourceList = motivosFundado;
+                tooltip.innerHTML = "<b>Fundado:</b> Cuando hay un responsable de error (Claro o colaborador) se usará para otorgar el 25x1 (solos babysitting) por casos de cobertura.";
+            } else if (val === 'Retención') {
+                sourceList = motivosFundado;
+                tooltip.innerHTML = "<b>Retención:</b> Solo cuando el cliente indique que quiere dar de baja al servicio (generalmente no se usará).";
+            } else {
+                tooltip.innerHTML = "Pasa el cursor sobre una opción para ver detalles.";
+            }
+
+            sourceList.forEach(m => {
+                motivo0.add(new Option(m, m));
+                motivo1.add(new Option(m, m));
+                motivo2.add(new Option(m, m));
+            });
+
+            updateAreaImputar(0);
+            updateAreaImputar(1);
+            updateAreaImputar(2);
+        }
+
+        function updateAreaImputar(rowIndex) {
+            const motivoVal = document.getElementById(`motivo_${rowIndex}`).value;
+            const areaSelect = document.getElementById(`area_${rowIndex}`);
+            areaSelect.innerHTML = '<option>-- Seleccionar --</option>';
+
+            if (motivoVal === "No reconoce cobro por Servicio VAS" || motivoVal === "Cobro por servicios VAS") {
+                opcionesVas.forEach(v => areaSelect.add(new Option(v, v)));
+            } else if (motivoVal === "Falla con el Servicio") {
+                areaSelect.add(new Option("Falla con el servicio fijo masivo", "Falla con el servicio fijo masivo"));
+                areaSelect.add(new Option("Falla con el servicio Movil", "Falla con el servicio Movil"));
+            } else if (motivoVal === "Otros motivos") {
+                opcionesOtrosMotivos.forEach(o => areaSelect.add(new Option(o, o)));
+            } else if (motivoVal && motivoVal !== '-- Seleccionar --') {
+                areaSelect.add(new Option(motivoVal, motivoVal));
+                areaSelect.value = motivoVal;
+            }
+
+            recalculateRowMath(rowIndex);
+        }
+
+        function openSubConceptoModal(rowIndex, conceptName, maxImp) {
+            activeRowIndex = rowIndex;
+            document.getElementById('subConceptoName').innerText = conceptName;
+            document.getElementById('subConceptoMaxImp').innerText = maxImp;
+            document.getElementById('subTotalMax').innerText = maxImp;
+            
+            const currentVal = document.getElementById(`impConIgv_${rowIndex}`).value || '0.00';
+            document.getElementById('subImpConIgv').value = currentVal;
+            calculateSubConceptoMath(currentVal);
+
+            document.getElementById('subConceptoModal').style.display = 'flex';
+        }
+
+        function closeSubConceptoModal() {
+            document.getElementById('subConceptoModal').style.display = 'none';
+        }
+
+        function calculateSubConceptoMath(val) {
+            const totalWithIgv = parseFloat(val) || 0;
+            const motivoVal = document.getElementById(`motivo_${activeRowIndex}`).value;
+
+            let baseAmount = 0;
+            let igvAmount = 0;
+
+            if (motivoVal === "Falla con el Servicio") {
+                baseAmount = totalWithIgv;
+                igvAmount = 0;
+            } else {
+                baseAmount = totalWithIgv / 1.18;
+                igvAmount = totalWithIgv - baseAmount;
+            }
+
+            document.getElementById('subImpAjustar').value = baseAmount.toFixed(2);
+            document.getElementById('subIgv').value = igvAmount.toFixed(2);
+            document.getElementById('subTotalAjustar').innerText = baseAmount.toFixed(2);
+            document.getElementById('subTotalIgv').innerText = igvAmount.toFixed(2);
+            document.getElementById('subTotalConIgv').innerText = totalWithIgv.toFixed(2);
+        }
+
+        function recalculateRowMath(rowIndex) {
+            const currentVal = document.getElementById(`impConIgv_${rowIndex}`).value || '0.00';
+            const totalWithIgv = parseFloat(currentVal) || 0;
+            const motivoVal = document.getElementById(`motivo_${rowIndex}`).value;
+
+            let baseAmount = 0;
+            let igvAmount = 0;
+
+            if (motivoVal === "Falla con el Servicio") {
+                baseAmount = totalWithIgv;
+                igvAmount = 0;
+            } else {
+                baseAmount = totalWithIgv / 1.18;
+                igvAmount = totalWithIgv - baseAmount;
+            }
+
+            document.getElementById(`impAjustar_${rowIndex}`).value = baseAmount.toFixed(2);
+            document.getElementById(`igv_${rowIndex}`).value = igvAmount.toFixed(2);
+
+            updateTotals();
+        }
+
+        function saveSubConcepto() {
+            const conIgvVal = document.getElementById('subImpConIgv').value || '0.00';
+            document.getElementById(`impConIgv_${activeRowIndex}`).value = parseFloat(conIgvVal).toFixed(2);
+            recalculateRowMath(activeRowIndex);
+            closeSubConceptoModal();
+        }
+
+        function updateTotals() {
+            let totalBase = 0;
+            let totalIgv = 0;
+            let totalConIgv = 0;
+
+            for (let i = 0; i <= 2; i++) {
+                totalBase += parseFloat(document.getElementById(`impAjustar_${i}`).value) || 0;
+                totalIgv += parseFloat(document.getElementById(`igv_${i}`).value) || 0;
+                totalConIgv += parseFloat(document.getElementById(`impConIgv_${i}`).value) || 0;
+            }
+
+            document.getElementById('totalAjustar').innerText = totalBase.toFixed(2);
+            document.getElementById('totalIgv').innerText = totalIgv.toFixed(2);
+            document.getElementById('totalConIgv').innerText = totalConIgv.toFixed(2);
+        }
+
+        function saveAdjustment() {
+            const totalConIgv = parseFloat(document.getElementById('totalConIgv').innerText) || 0;
+
+            // Generate SA01 Code
+            const randomCode = 'SA01-' + Math.floor(1000000 + Math.random() * 9000000);
+            
+            // Format current date
+            const now = new Date();
+            const day = String(now.getDate()).padStart(2, '0');
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const year = now.getFullYear();
+            const dateStr = `${day}/${month}/${year}`;
+            const fullDateTime = `${dateStr}<br>12:00:00 a.m.`;
+
+            // Calculate next row number
+            const tableBody = document.getElementById('statementTableBody');
+            const rows = tableBody.getElementsByTagName('tr');
+            let lastNro = 0;
+            if (rows.length > 0) {
+                const lastRowCell = rows[rows.length - 1].cells[0];
+                lastNro = parseInt(lastRowCell.innerText) || 0;
+            }
+            const nextNro = lastNro + 1;
+
+            // Create new adjustment row
+            const newRow = document.createElement('tr');
+            newRow.innerHTML = `
+                <td>${nextNro}</td>
+                <td>Ajuste</td>
+                <td class="link-text">${randomCode}</td>
+                <td>-</td>
+                <td>SB02-0312668538_09/26_(**)_CC.12738515</td>
+                <td>${fullDateTime}</td>
+                <td>${fullDateTime}</td>
+                <td>${dateStr}</td>
+                <td>0</td>
+                <td>${totalConIgv.toFixed(2)}</td>
+                <td>0</td>
+                <td>0</td>
+                <td>0.00</td>
+            `;
+
+            // Append row at the bottom following numerical order
+            tableBody.appendChild(newRow);
+
+            // Close modal
+            closeAdjustmentModal();
+        }
+    </script>
+</body>
+</html>
