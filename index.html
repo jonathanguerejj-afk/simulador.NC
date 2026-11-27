@@ -1,11 +1,10 @@
 <!DOCTYPE html>
 <html lang="es">
- 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SIAC ÚNICO - Sistema Integrado de Atención a Clientes</title>
-       <link rel="icon" type="image/png" href="funny-folder_99387.png" />
+ <link rel="icon" type="image/png" href="funny-folder_99387.png" />
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -702,6 +701,241 @@
             background: #b0b0b0;
         }
 
+        /* Contenedor de apertura del segundo HTML */
+        .second-html-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.55);
+            z-index: 10020;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+
+        .second-html-modal.open {
+            display: flex;
+        }
+
+        .second-html-window {
+            width: 96vw;
+            height: 92vh;
+            background-color: #ffffff;
+            border: 2px solid #2b2b2b;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .second-html-topbar {
+            background-color: #2b2b2b;
+            color: #ffffff;
+            padding: 5px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .second-html-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+            flex: 1;
+            background: #ffffff;
+        }
+
+        /* Bandeja integrada de Interacciones (Pantalla 1 completa) */
+        .inter-main-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: #ffffff;
+            z-index: 10020;
+            flex-direction: column;
+            overflow-y: auto;
+            color: #000080;
+        }
+
+        .inter-main-overlay.open {
+            display: flex;
+        }
+
+        .inter-top-header {
+            background: linear-gradient(to right, #b80000 0%, #d41500 60%, #c41200 100%);
+            color: #ffffff;
+            height: 68px;
+            padding: 8px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #8a0000;
+            flex-shrink: 0;
+        }
+
+        .inter-brand-group {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .inter-logo-circle {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ff4b3a, #b30000);
+            border: 2px solid #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 13px;
+            color: #ffffff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .inter-logo-circle::after {
+            content: "///";
+            position: absolute;
+            top: 4px;
+            right: 6px;
+            font-size: 8px;
+            transform: rotate(-25deg);
+        }
+
+        .inter-workspace {
+            padding: 6px;
+            flex: 1;
+            overflow-x: auto;
+            padding-bottom: 34px;
+        }
+
+        .inter-left-panel {
+            width: 650px;
+            max-width: 100%;
+        }
+
+        .inter-tabs-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 1px;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .inter-tabs-list {
+            display: flex;
+            gap: 2px;
+        }
+
+        .inter-tab-btn {
+            background-color: #b5b5b5;
+            color: #444444;
+            border: 1px solid #888888;
+            border-bottom: none;
+            padding: 4px 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .inter-tab-btn.active {
+            background-color: #5b89b8;
+            color: #ffffff;
+            border-color: #3d6691;
+        }
+
+        .inter-grid-box {
+            border: 1px solid #7f9db9;
+            height: 335px;
+            overflow: auto;
+            background-color: #ffffff;
+        }
+
+        table.inter-grid-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table.inter-grid-table th {
+            background: linear-gradient(to bottom, #e8eff9 0%, #c8d8ee 100%);
+            color: #000080;
+            border: 1px solid #9eb6ce;
+            padding: 4px 5px;
+            text-align: center;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+            white-space: nowrap;
+            z-index: 2;
+        }
+
+        table.inter-grid-table td {
+            border: 1px solid #c5d3e3;
+            padding: 4px 5px;
+            color: #000080;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        table.inter-grid-table tr:hover {
+            background-color: #eef4fc;
+            cursor: pointer;
+        }
+
+        table.inter-grid-table tr.selected-row {
+            background-color: #d4e4f7;
+        }
+
+        .inter-bottom-bar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        .inter-detail-area {
+            flex: 1;
+            height: 75px;
+            border: 1px solid #7f9db9;
+            padding: 4px;
+            resize: none;
+            color: #000080;
+            background-color: #ffffff;
+        }
+
+        .inter-side-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            width: 96px;
+            flex-shrink: 0;
+        }
+
+        .inter-side-actions .btn-row {
+            display: flex;
+            gap: 3px;
+        }
+
+        .inter-bottom-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #c81400;
+            color: #ffffff;
+            height: 24px;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 10px;
+            font-weight: bold;
+            z-index: 10025;
+        }
+
         /* SubConcepto Modal */
         .submodal-overlay {
             position: fixed;
@@ -724,6 +958,274 @@
             box-shadow: 0 5px 15px rgba(0,0,0,0.5);
             display: flex;
             flex-direction: column;
+        }
+
+        /* Estilos del modal de Creación de Interacción */
+        .inter-modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.45);
+            z-index: 10020;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+        }
+
+        .inter-modal-overlay.open {
+            display: flex;
+        }
+
+        .inter-popup-window {
+            width: 950px;
+            max-width: 98vw;
+            max-height: 94vh;
+            overflow-y: auto;
+            background-color: #ffffff;
+            border: 2px solid #2b2b2b;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            color: #000080;
+        }
+
+        .inter-titlebar {
+            background-color: #1f1f1f;
+            color: #ffffff;
+            padding: 6px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+        }
+
+        .inter-urlbar {
+            background-color: #333333;
+            color: #cccccc;
+            padding: 5px 10px;
+            font-size: 11px;
+            border-bottom: 1px solid #555;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .inter-popup-body {
+            padding: 6px;
+            display: flex;
+            gap: 6px;
+            background-color: #ffffff;
+        }
+
+        .inter-popup-left {
+            flex: 1;
+            border: 1px solid #6b93bd;
+            padding: 2px;
+        }
+
+        .inter-popup-header {
+            background: linear-gradient(to bottom, #6d9ac7 0%, #5886b5 100%);
+            color: #ffffff;
+            text-align: center;
+            font-weight: bold;
+            font-size: 14px;
+            padding: 5px;
+            border: 1px solid #4974a1;
+        }
+
+        .inter-client-box {
+            border: 1px solid #6b93bd;
+            margin-top: 2px;
+            padding: 6px 8px;
+            color: #000080;
+        }
+
+        .inter-middle-grid {
+            display: flex;
+            border: 1px solid #6b93bd;
+            margin-top: 2px;
+            min-height: 160px;
+        }
+
+        .inter-col-left {
+            width: 56%;
+            border-right: 1px solid #6b93bd;
+            padding: 6px;
+        }
+
+        .inter-col-right {
+            width: 44%;
+            padding: 6px;
+        }
+
+        .inter-field-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .inter-field-label {
+            width: 95px;
+            color: #000080;
+            flex-shrink: 0;
+        }
+
+        .inter-field-control {
+            flex: 1;
+        }
+
+        .inter-field-control select {
+            width: 100%;
+            padding: 2px 4px;
+            border: 1px solid #7f9db9;
+            color: #000000;
+            font-weight: bold;
+            background-color: #ffffff;
+        }
+
+        .inter-field-control select:disabled {
+            background-color: #f0f0f0;
+            color: #888888;
+            font-weight: normal;
+        }
+
+        .inter-notes-box {
+            border: 1px solid #6b93bd;
+            margin-top: 2px;
+            padding: 4px 6px;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+        }
+
+        .inter-notes-box label {
+            color: #000080;
+            padding-top: 2px;
+        }
+
+        .inter-notes-box textarea {
+            flex: 1;
+            height: 105px;
+            border: 1px solid #7f9db9;
+            padding: 4px;
+            resize: none;
+            color: #000000;
+            background-color: #ffffff;
+        }
+
+        .inter-cac-box {
+            border: 1px solid #6b93bd;
+            margin-top: 2px;
+            padding: 5px 6px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .inter-cac-box label {
+            color: #000080;
+            font-weight: bold;
+        }
+
+        .inter-cac-box select {
+            width: 210px;
+            max-width: 100%;
+            padding: 2px 4px;
+            border: 1px solid #7f9db9;
+        }
+
+        .inter-plantilla-box {
+            display: none;
+            border: 1px solid #6b93bd;
+            margin-top: 2px;
+            padding: 6px 8px;
+            background-color: #ffffff;
+        }
+
+        .inter-plantilla-box.visible {
+            display: block;
+        }
+
+        .inter-plantilla-inner {
+            width: 58%;
+            border-right: 1px solid #c5d3e3;
+            padding-right: 10px;
+        }
+
+        .inter-plantilla-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+            gap: 8px;
+        }
+
+        .inter-plantilla-row label {
+            color: #000080;
+            font-weight: bold;
+        }
+
+        .inter-plantilla-row select,
+        .inter-plantilla-row input[type="text"] {
+            width: 120px;
+            padding: 1px 3px;
+            border: 1px solid #7f9db9;
+            color: #000000;
+            background-color: #ffffff;
+        }
+
+        .inter-popup-footer {
+            border: 1px solid #6b93bd;
+            margin-top: 2px;
+            padding: 6px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .inter-popup-right {
+            width: 225px;
+            border: 1px solid #6b93bd;
+            background-color: #eef3fa;
+            padding: 8px;
+            color: #000080;
+            overflow-y: auto;
+            flex-shrink: 0;
+        }
+
+        .inter-toast {
+            display: none;
+            position: fixed;
+            bottom: 38px;
+            right: 16px;
+            background-color: #ffffff;
+            color: #000080;
+            border: 2px solid #21517a;
+            padding: 10px 14px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.35);
+            z-index: 10050;
+            max-width: 380px;
+            line-height: 1.45;
+        }
+
+        @media (max-width: 768px) {
+            .inter-popup-body {
+                flex-direction: column;
+            }
+            .inter-popup-right {
+                width: 100%;
+            }
+            .inter-middle-grid {
+                flex-direction: column;
+            }
+            .inter-col-left,
+            .inter-col-right,
+            .inter-plantilla-inner {
+                width: 100%;
+                border-right: none;
+                padding-right: 0;
+            }
         }
 
         /* Utility */
@@ -1056,9 +1558,293 @@
         <div class="tab-btn"><i class="fa-solid fa-table-cells"></i> Migracion Plan</div>
         <div class="tab-btn"><i class="fa-solid fa-table-cells"></i> Triacion</div>
         <div class="tab-btn"><i class="fa-solid fa-table-cells"></i> Descartes AT</div>
-        <div class="tab-btn"><i class="fa-solid fa-table-cells"></i> Interacción</div>
+        <div class="tab-btn" onclick="abrirSegundoHtmlInteraccion()"><i class="fa-solid fa-table-cells"></i> Interacción</div>
     </div>
 
+    <!-- VENTANA DEL SEGUNDO HTML (MÓDULO DE INTERACCIONES) -->
+    <div id="modalSegundoHtml" class="inter-main-overlay">
+        <header class="inter-top-header">
+            <div class="inter-brand-group">
+                <div class="inter-logo-circle">Claro</div>
+                <div>
+                    <div style="font-size:18px; letter-spacing:3px; font-weight:bold;">SIAC ÚNICO</div>
+                    <div style="margin-top:4px; font-size:10px; font-weight:bold; letter-spacing:0.5px;">SISTEMA INTEGRADO DE ATENCIÓN A CLIENTES</div>
+                </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:20px;">
+                <span style="font-weight:bold; font-size:10px;">NODO 12</span>
+                <button type="button" class="btn-silver" style="padding:2px 10px; font-size:10px;" onclick="cerrarSegundoHtmlInteraccion()">Volver a Ajustes</button>
+            </div>
+        </header>
+
+        <main class="inter-workspace">
+            <div class="inter-left-panel">
+                <div class="inter-tabs-header">
+                    <div class="inter-tabs-list">
+                        <button type="button" class="inter-tab-btn active" onclick="cambiarTabInteraccionApp(this)">Informaciones/Variaciones</button>
+                        <button type="button" class="inter-tab-btn" onclick="cambiarTabInteraccionApp(this)">Problemas</button>
+                        <button type="button" class="inter-tab-btn" onclick="cambiarTabInteraccionApp(this)">SAR</button>
+                    </div>
+                    <div style="display:flex; gap:4px;">
+                        <button type="button" class="btn-silver" style="padding:3px 10px; font-size:11px;" onclick="mostrarToastInteraccion('Teléfonos Asociados', 'Línea Principal: 900000009\nTitular: ELVIS TEK\nEstado: ACTIVO')">Teléfono Asociados</button>
+                        <button type="button" class="btn-silver" style="padding:3px 10px; font-size:11px;" onclick="renderTablaInteraccionApp()">Ver Todas Interacciones</button>
+                    </div>
+                </div>
+
+                <div class="inter-grid-box">
+                    <table class="inter-grid-table">
+                        <thead>
+                            <tr>
+                                <th>Id Inter</th>
+                                <th>Fecha Inicio</th>
+                                <th>Tipificación</th>
+                                <th>Login agente</th>
+                                <th>Nombre agente</th>
+                                <th>Apellido agente</th>
+                                <th>Id. Caso</th>
+                                <th>User proc.</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaInteraccionesAppBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="inter-bottom-bar">
+                    <textarea id="detalleInteraccionApp" class="inter-detail-area" readonly placeholder="Seleccione una interacción de la tabla para visualizar sus notas..."></textarea>
+                    <div class="inter-side-actions">
+                        <button type="button" class="btn-silver" style="padding:4px 4px; width:100%;" onclick="abrirModalCrearInteraccionApp()">Interacción</button>
+                        <div class="btn-row">
+                            <button type="button" class="btn-silver" style="padding:4px 4px; width:100%;" onclick="mostrarToastInteraccion('SIAC ÚNICO - Reclamos', 'Módulo de Reclamos listo para integrar.')">Reclamos</button>
+                            <button type="button" class="btn-silver" style="padding:4px 4px; width:100%;" onclick="mostrarToastInteraccion('SIAC ÚNICO - SAR', 'Módulo SAR listo para integrar.')">SAR</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="inter-bottom-footer">
+            <div><i class="fa-solid fa-user"></i> Usuario: PANCHITO SIN SAL</div>
+            <div id="relojFooterInteraccionApp"><i class="fa-regular fa-calendar-days"></i> Fecha: viernes, 27 de noviembre de 2026, 11 : 04 : 37</div>
+        </footer>
+    </div>
+
+    <!-- MODAL CREACIÓN DE INTERACCIÓN -->
+    <div id="modalCreacionInteraccionApp" class="inter-modal-overlay">
+        <div class="inter-popup-window">
+            <div class="inter-titlebar">
+                <span>Crear de Interacción - Trabajo: Microsoft Edge</span>
+                <span style="cursor:pointer; font-weight:bold; padding:0 6px;" onclick="cerrarModalCrearInteraccionApp()">✕</span>
+            </div>
+            <div class="inter-urlbar">
+                <i class="fa-solid fa-triangle-exclamation"></i> No seguro &nbsp;|&nbsp; intranetsiacpostns/siacpost-frontend/Paginas/Interaccion/siacpo_caso_interaccion.aspx?EstadoForm=N&amp;telefono=900000009&amp;contactId=449092163&amp;p...
+            </div>
+
+            <div class="inter-popup-body">
+                <div class="inter-popup-left">
+                    <div class="inter-popup-header">CREACION DE INTERACCION.</div>
+
+                    <div class="inter-client-box">
+                        <div style="margin-bottom:6px; font-size:12px;">
+                            Nro Teléfono : <strong>900000009</strong>, Contacto : <strong>ELVIS TEK</strong>
+                        </div>
+                        <div style="font-size:12px;">
+                            Segmento : &nbsp;&nbsp;&nbsp;&nbsp;<strong style="text-decoration:underline;">S</strong>
+                        </div>
+                    </div>
+
+                    <div class="inter-middle-grid">
+                        <div class="inter-col-left">
+                            <div class="inter-field-row">
+                                <div class="inter-field-label">Interacción:</div>
+                                <div class="inter-field-control">
+                                    <select id="appSelInteraccion" onchange="cargarClasesInteraccionApp()">
+                                        <option value="Información" selected>Información</option>
+                                        <option value="Variación">Variación</option>
+                                        <option value="Motivo de baja o insatisfacción">Motivo de baja o insatisfacción</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="inter-field-row">
+                                <div class="inter-field-label">Clase:</div>
+                                <div class="inter-field-control">
+                                    <select id="appSelClase" onchange="cargarSubClasesInteraccionApp()">
+                                        <option value="">--- Seleccionar ---</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="inter-field-row">
+                                <div class="inter-field-label">Sub Clase:</div>
+                                <div class="inter-field-control">
+                                    <select id="appSelSubClase" onchange="onSubClaseInteraccionAppChange()">
+                                        <option value="">--- Seleccionar ---</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="inter-field-row" id="appRowServicioAfectado" style="display:none; margin-top:8px;">
+                                <div class="inter-field-label">Servicio<br>Afectado:</div>
+                                <div class="inter-field-control">
+                                    <select id="appSelServicioAfectado" onchange="onServicioAfectadoInteraccionAppChange()">
+                                        <option value="">-- Seleccionar --</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="inter-col-right">
+                            <div class="inter-field-row">
+                                <div class="inter-field-label">Crear Caso:</div>
+                                <div class="inter-field-control">
+                                    <input type="checkbox" id="appChkCrearCaso" onchange="toggleColaInteraccionApp()" />
+                                </div>
+                            </div>
+                            <div class="inter-field-row">
+                                <div class="inter-field-label">Enviar a cola:</div>
+                                <div class="inter-field-control">
+                                    <select id="appSelCola" disabled>
+                                        <option value="">-- Seleccionar --</option>
+                                        <option value="BO_FACTURACION">BO FACTURACIÓN Y AJUSTES</option>
+                                        <option value="BO_RETENCIONES">BO RETENCIONES POSTPAGO</option>
+                                        <option value="SOPORTE_N2">SOPORTE TÉCNICO NIVEL 2</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="inter-notes-box">
+                        <label for="appTxtNotas">Notas :</label>
+                        <textarea id="appTxtNotas" placeholder="Ingrese el detalle de la atención del cliente..."></textarea>
+                    </div>
+
+                    <div class="inter-cac-box">
+                        <label for="appSelCac">CAC/DAC:</label>
+                        <select id="appSelCac">
+                            <option value="">-- Seleccionar --</option>
+                            <option value="RETENCIÓN">RETENCIÓN</option>
+                            <option value="PA SURQUILLO PC TELECOM">PA SURQUILLO PC TELECOM</option>
+                            <option value="TELEVENTAS">TELEVENTAS</option>
+                            <option value="TIENDA VIRTUAL">TIENDA VIRTUAL</option>
+                        </select>
+                    </div>
+
+                    <div id="appBoxPlantillaDinamica" class="inter-plantilla-box">
+                        <div class="inter-plantilla-inner">
+                            <div style="text-align:center; font-weight:bold; margin-bottom:6px;">PLANTILLA DINAMICA</div>
+                            <div style="font-weight:bold; margin:6px 0 4px 0;">...PROGRAMACION DE OCC...</div>
+                            <div class="inter-plantilla-row">
+                                <label for="appPdTipoSol">Tipo de Solicitud</label>
+                                <select id="appPdTipoSol">
+                                    <option value="No Aplica" selected>No Aplica</option>
+                                    <option value="Baja Voluntaria">Baja Voluntaria</option>
+                                    <option value="Migración a prepago">Migración a prepago</option>
+                                    <option value="contención competencia">contención competencia</option>
+                                    <option value="contención fallas servicio">contención fallas servicio</option>
+                                </select>
+                            </div>
+                            <div class="inter-plantilla-row">
+                                <label for="appPdOperador">Operador</label>
+                                <select id="appPdOperador">
+                                    <option value="No aplica" selected>No aplica</option>
+                                    <option value="Bitel">Bitel</option>
+                                    <option value="Movistar">Movistar</option>
+                                    <option value="Entel">Entel</option>
+                                </select>
+                            </div>
+                            <div class="inter-plantilla-row">
+                                <label for="appPdMesInicio">Mes Incio</label>
+                                <select id="appPdMesInicio">
+                                    <option value="No aplica" selected>No aplica</option>
+                                    <option value="Enero">Enero</option>
+                                    <option value="Febrero">Febrero</option>
+                                    <option value="Marzo">Marzo</option>
+                                    <option value="Abril">Abril</option>
+                                    <option value="Mayo">Mayo</option>
+                                    <option value="Junio">Junio</option>
+                                    <option value="Julio">Julio</option>
+                                    <option value="Agosto">Agosto</option>
+                                    <option value="Septiembre">Septiembre</option>
+                                    <option value="Octubre">Octubre</option>
+                                    <option value="Noviembre">Noviembre</option>
+                                    <option value="Diciembre">Diciembre</option>
+                                </select>
+                            </div>
+                            <div class="inter-plantilla-row">
+                                <label for="appPdPromocion">Promoción Ofrecida</label>
+                                <select id="appPdPromocion">
+                                    <option value="No aplica" selected>No aplica</option>
+                                    <option value="50%">50%</option>
+                                    <option value="60 soles">60 soles</option>
+                                    <option value="25%">25%</option>
+                                    <option value="30%">30%</option>
+                                    <option value="40%">40%</option>
+                                </select>
+                            </div>
+                            <div class="inter-plantilla-row">
+                                <label for="appPdCantidadMeses">Cantidad de Meses</label>
+                                <select id="appPdCantidadMeses">
+                                    <option value="No aplica" selected>No aplica</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                    <option value="6">6</option>
+                                    <option value="7">7</option>
+                                    <option value="8">8</option>
+                                    <option value="9">9</option>
+                                    <option value="10">10</option>
+                                    <option value="11">11</option>
+                                    <option value="12">12</option>
+                                </select>
+                            </div>
+                            <div style="font-weight:bold; margin:6px 0 4px 0;">...MIGRACION DE PLAN - ACTIVACION DE BONOS...</div>
+                            <div class="inter-plantilla-row">
+                                <label for="appPdCodMig">Cód.Interacción- Migración de plan</label>
+                                <input type="text" id="appPdCodMig" />
+                            </div>
+                            <div class="inter-plantilla-row">
+                                <label for="appPdBonoGb">Bono a Activar (en GB) según CTR</label>
+                                <input type="text" id="appPdBonoGb" />
+                            </div>
+                            <div class="inter-plantilla-row">
+                                <label for="appPdMesesBono">Cantidad de Meses Bono</label>
+                                <select id="appPdMesesBono">
+                                    <option value="" selected>--Seleccionar-</option>
+                                    <option value="1">1</option>
+                                    <option value="3">3</option>
+                                    <option value="6">6</option>
+                                    <option value="12">12</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="inter-popup-footer">
+                        <button type="button" class="btn-silver" onclick="guardarInteraccionApp()">Guardar</button>
+                        <button type="button" class="btn-silver" onclick="cerrarModalCrearInteraccionApp()">Cerrar</button>
+                    </div>
+                </div>
+
+                <div class="inter-popup-right">
+                    <h4 style="margin:0 0 8px 0; text-decoration:underline; font-size:12px;">Reglas de Atención:</h4>
+                    <div id="appPanelReglas" style="font-size:11px; line-height:1.45; color:#1c3d6e;">
+                        Seleccione una <strong>Clase</strong> y <strong>Sub Clase</strong> para visualizar las pautas y validaciones obligatorias de atención.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="appInterToast" class="inter-toast">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <strong id="appInterToastTitle">SIAC ÚNICO</strong>
+            <button type="button" onclick="ocultarToastInteraccion()" style="border:1px solid #666; background:#eee; cursor:pointer; padding:0 5px; font-size:10px;">✕</button>
+        </div>
+        <div id="appInterToastText"></div>
+    </div>
 
     <!-- MODAL / VENTANA EMERGENTE: REGISTRO DOCUMENTO DE AJUSTE -->
     <div class="modal-overlay" id="adjustmentModal">
@@ -1687,6 +2473,312 @@
             // Close modal
             closeAdjustmentModal();
         }
+
+        // LÓGICA COMPLETA DEL MÓDULO DE INTERACCIONES
+        const interaccionesAppData = [
+            {
+                id: "4398047707",
+                fecha: "19/06/2026 12:29:53 p.m.",
+                tipificacion: "POSTPAGO - VARIACIÓN - SERVICIOS - REGISTRO DE BENEFICIO DESCUENTO EN CARGO FIJO",
+                login: "USRSIACP",
+                nombre: "USRSIACP",
+                apellido: "USRSIACP",
+                idCaso: "",
+                userProc: "USRSIACP",
+                notas: "CLIENTE SE COMUNICA PARA CONSULTAR ESTADO DE BENEFICIO. SE CONFIRMA APLICACIÓN DE DESCUENTO EN CARGO FIJO POR CAMPAÑA DE RETENCIÓN."
+            },
+            {
+                id: "4388745685",
+                fecha: "08/06/2026 01:52:53 p.m.",
+                tipificacion: "POSTPAGO - VARIACIÓN - SERVICIOS - MENSAJERÍA GOOGLE RCS - ACTIVACIÓN",
+                login: "USRWEB",
+                nombre: "USRWEB",
+                apellido: "USRWEB",
+                idCaso: "",
+                userProc: "USRWEB",
+                notas: "ACTIVACIÓN AUTOMÁTICA DE SERVICIO DE MENSAJERÍA GOOGLE RCS DESDE PLATAFORMA WEB."
+            },
+            {
+                id: "4357749615",
+                fecha: "05/05/2026 07:16:09 p.m.",
+                tipificacion: "POSTPAGO - VARIACIÓN - SERVICIOS - MENSAJERÍA GOOGLE RCS - ACTIVACIÓN",
+                login: "USRWEB",
+                nombre: "USRWEB",
+                apellido: "USRWEB",
+                idCaso: "",
+                userProc: "USRWEB",
+                notas: "ACTIVACIÓN DE SERVICIO GOOGLE RCS COMPLETADA EXITOSAMENTE."
+            }
+        ];
+
+        const catalogoTipificacionApp = {
+            "Información": {
+                "INFORMACIÓN - MIS SERVICIOS": ["CONSULTA DE SALDO Y CONSUMO", "CONSULTA DE RECIBO / FACTURACIÓN", "CONSULTA DE PLAN Y BENEFICIOS"],
+                "INFORMACIÓN - FALLAS TÉCNICAS": ["CONSULTA DE AVERÍA MASIVA", "DIAGNÓSTICO DE RED / DATOS"],
+                "INFORMACIÓN - INFORMACIÓN GENERAL": ["INFORMACIÓN DE PROMOCIONES VIGENTES", "INFORMACIÓN DE PUNTOS DE ATENCIÓN"],
+                "INFORMACIÓN - OPERATIVA INTERNA": ["VALIDACIÓN DE TITULARIDAD", "CONSULTA DE ESTADO DE SOLICITUD"],
+                "INFORMACIÓN - RETENCIÓN": ["CONSULTA DE CONDICIONES DE PERMANENCIA", "INFORMACIÓN DE DESCUENTO VIGENTE"],
+                "INFORMACIÓN - TRANSFERENCIAS": ["TRANSFERENCIA A RETENCIONES", "TRANSFERENCIA A SOPORTE TÉCNICO"]
+            },
+            "Variación": {
+                "VARIACIÓN - CLARO CLUB": ["CANJE DE PUNTOS CLARO CLUB", "ACTUALIZACIÓN DE DATOS CLARO CLUB"],
+                "VARIACIÓN - EQUIPO": ["CAMBIO DE CHIP / SIM CARD", "BLOQUEO / DESBLOQUEO DE IMEI"],
+                "VARIACIÓN - ESTADO DE LA LÍNEA/CLIENTE": ["SUSPENSIÓN TEMPORAL A SOLICITUD", "REACTIVACIÓN DE LÍNEA"],
+                "VARIACIÓN - FACTURACIÓN/COBRANZAS": ["AFILIACIÓN A RECIBO DIGITAL", "CAMBIO DE CICLO DE FACTURACIÓN", "FRACCIONAMIENTO DE DEUDA"],
+                "VARIACIÓN - FALLAS TÉCNICAS": ["REINICIO DE RED / HLR", "REPORTE DE FALLA DE SERVICIO"],
+                "VARIACIÓN - GESTIONES OSIPTEL": ["REGISTRO DE RECLAMO OSIPTEL", "APELACIÓN / QUEJA OSIPTEL"],
+                "VARIACIÓN - OPERATIVA INTERNA": ["REGULARIZACIÓN DE DATOS", "DERIVACIÓN INTERNA"],
+                "VARIACIÓN - RETENCIÓN": ["ACCIÓN PREVENTIVA - RENOVACIÓN DE DESCUENTO", "CONTENCIÓN DOWNGRADE", "CONTENCIÓN POR OUT - INBOUND", "ESCALAMIENTO - INCLUMPLIMIENTO DE RETENCIONES", "FALLAS AT RETENCIONES", "GESTIÓN BACK OFFICE", "GESTIÓN BACK OFFICE - NC", "PREVENTIVA", "RETENCIONES"],
+                "VARIACIÓN - SERVICIO TÉCNICO": ["INGRESO A SERVICIO TÉCNICO", "SEGUIMIENTO DE REPARACIÓN"],
+                "VARIACIÓN - SERVICIOS": ["REGISTRO DE BENEFICIO DESCUENTO EN CARGO FIJO", "MENSAJERÍA GOOGLE RCS - ACTIVACIÓN", "MIGRACIÓN DE PLAN POSTPAGO"]
+            },
+            "Motivo de baja o insatisfacción": {
+                "MOTIVO DE BAJA - ECONÓMICO": ["NO PUEDE PAGAR EL PLAN ACTUAL", "OFERTA DE LA COMPETENCIA MÁS ECONÓMICA"],
+                "MOTIVO DE BAJA - CALIDAD DE SERVICIO": ["PROBLEMAS DE COBERTURA / SEÑAL", "INCONFORMIDAD CON FACTURACIÓN"]
+            }
+        };
+
+        function mostrarToastInteraccion(titulo, texto) {
+            document.getElementById("appInterToastTitle").textContent = titulo;
+            document.getElementById("appInterToastText").innerText = texto;
+            document.getElementById("appInterToast").style.display = "block";
+        }
+
+        function ocultarToastInteraccion() {
+            document.getElementById("appInterToast").style.display = "none";
+        }
+
+        function cambiarTabInteraccionApp(btn) {
+            document.querySelectorAll(".inter-tab-btn").forEach(function (b) {
+                b.classList.remove("active");
+            });
+            btn.classList.add("active");
+        }
+
+        function seleccionarFilaInteraccionApp(trEl, item) {
+            document.querySelectorAll("#tablaInteraccionesAppBody tr").forEach(function (r) {
+                r.classList.remove("selected-row");
+            });
+            trEl.classList.add("selected-row");
+            document.getElementById("detalleInteraccionApp").value =
+                `[ID: ${item.id}] - ${item.fecha}\nTIPIFICACIÓN: ${item.tipificacion}\nNOTAS: ${item.notas}`;
+        }
+
+        function renderTablaInteraccionApp() {
+            const tbody = document.getElementById("tablaInteraccionesAppBody");
+            if (!tbody) return;
+            tbody.innerHTML = "";
+            interaccionesAppData.forEach(function (item) {
+                const tr = document.createElement("tr");
+                tr.onclick = function () {
+                    seleccionarFilaInteraccionApp(tr, item);
+                };
+                tr.innerHTML = `
+                    <td><span class="link-text">${item.id}</span></td>
+                    <td style="white-space:nowrap;">${item.fecha}</td>
+                    <td>${item.tipificacion}</td>
+                    <td>${item.login}</td>
+                    <td>${item.nombre}</td>
+                    <td>${item.apellido}</td>
+                    <td>${item.idCaso}</td>
+                    <td>${item.userProc}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function actualizarRelojInteraccionApp() {
+            const ahora = new Date();
+            const opcionesFecha = { weekday: "long", day: "numeric", month: "long", year: "numeric" };
+            const fechaStr = ahora.toLocaleDateString("es-PE", opcionesFecha);
+            const horaStr = ahora.toTimeString().split(" ")[0].replace(/:/g, " : ");
+            const el = document.getElementById("relojFooterInteraccionApp");
+            if (el) {
+                el.innerHTML = `<i class="fa-regular fa-calendar-days"></i> Fecha: ${fechaStr}, ${horaStr}`;
+            }
+        }
+
+        function ocultarSeccionesRetencionesApp() {
+            document.getElementById("appRowServicioAfectado").style.display = "none";
+            document.getElementById("appSelServicioAfectado").innerHTML = '<option value="">-- Seleccionar --</option>';
+            document.getElementById("appSelServicioAfectado").value = "";
+            document.getElementById("appBoxPlantillaDinamica").classList.remove("visible");
+        }
+
+        function cargarClasesInteraccionApp() {
+            const tipo = document.getElementById("appSelInteraccion").value;
+            const selClase = document.getElementById("appSelClase");
+            const selSubClase = document.getElementById("appSelSubClase");
+            selClase.innerHTML = '<option value="">--- Seleccionar ---</option>';
+            selSubClase.innerHTML = '<option value="">--- Seleccionar ---</option>';
+            ocultarSeccionesRetencionesApp();
+            if (catalogoTipificacionApp[tipo]) {
+                Object.keys(catalogoTipificacionApp[tipo]).forEach(function (clase) {
+                    const opt = document.createElement("option");
+                    opt.value = clase;
+                    opt.textContent = clase;
+                    selClase.appendChild(opt);
+                });
+            }
+        }
+
+        function cargarSubClasesInteraccionApp() {
+            const tipo = document.getElementById("appSelInteraccion").value;
+            const clase = document.getElementById("appSelClase").value;
+            const selSubClase = document.getElementById("appSelSubClase");
+            selSubClase.innerHTML = '<option value="">--- Seleccionar ---</option>';
+            ocultarSeccionesRetencionesApp();
+            if (catalogoTipificacionApp[tipo] && catalogoTipificacionApp[tipo][clase]) {
+                catalogoTipificacionApp[tipo][clase].forEach(function (sub) {
+                    const opt = document.createElement("option");
+                    opt.value = sub;
+                    opt.textContent = sub;
+                    selSubClase.appendChild(opt);
+                });
+            }
+        }
+
+        function onSubClaseInteraccionAppChange() {
+            const subClase = document.getElementById("appSelSubClase").value;
+            const selServicio = document.getElementById("appSelServicioAfectado");
+            ocultarSeccionesRetencionesApp();
+            if (subClase === "RETENCIONES") {
+                selServicio.innerHTML = '<option value="">-- Seleccionar --</option><option value="Ajuste OCC">Ajuste OCC</option>';
+                document.getElementById("appRowServicioAfectado").style.display = "flex";
+                document.getElementById("appChkCrearCaso").checked = true;
+                toggleColaInteraccionApp();
+            } else if (subClase === "GESTIÓN BACK OFFICE - NC") {
+                selServicio.innerHTML = '<option value="">-- Seleccionar --</option><option value="retenciones - Ajustes NC">retenciones - Ajustes NC</option>';
+                document.getElementById("appRowServicioAfectado").style.display = "flex";
+            }
+            actualizarReglasInteraccionApp();
+        }
+
+        function onServicioAfectadoInteraccionAppChange() {
+            const servicio = document.getElementById("appSelServicioAfectado").value;
+            const boxPlantilla = document.getElementById("appBoxPlantillaDinamica");
+            if (servicio === "Ajuste OCC") {
+                boxPlantilla.classList.add("visible");
+            } else {
+                boxPlantilla.classList.remove("visible");
+            }
+            actualizarReglasInteraccionApp();
+        }
+
+        function actualizarReglasInteraccionApp() {
+            const subClase = document.getElementById("appSelSubClase").value;
+            const servicio = document.getElementById("appSelServicioAfectado").value;
+            const panel = document.getElementById("appPanelReglas");
+            if (!subClase) return;
+            if (subClase === "RETENCIONES" && servicio === "Ajuste OCC") {
+                panel.innerHTML = '<div style="background-color:#ffff00; color:#ff0000; font-weight:bold; font-size:14px; padding:3px 4px; margin-bottom:10px; line-height:1.2;">EXCLUSIVO DE RETENCIONES</div><div style="font-size:13px; color:#000000; line-height:1.35;">Para <strong><u>migraciones de plan</u></strong> (upgrade, downgrade), completar correctamente el código en el campo <span style="color:#1b5a96;">código int – Migración de plan</span><br><br>Para <strong><u>anulación de OCCs</u></strong>, se debe separar los códigos de las OCCs con una coma.<br><br>Ejemplo:<br>C1234567890,<br>C7890123456</div>';
+            } else if (subClase === "GESTIÓN BACK OFFICE - NC") {
+                panel.innerHTML = '<strong>PAUTA: GESTIÓN BACK OFFICE - NC</strong><br><br>1. Verificar número de recibo, ciclo de facturación y monto exacto del ajuste.<br>2. Marcar obligatoriamente el check <strong>Crear Caso</strong>.<br>3. Seleccionar la cola <strong>BO FACTURACIÓN Y AJUSTES</strong>.<br>4. Detallar en <em>Notas</em> el motivo del ajuste.';
+            } else {
+                panel.innerHTML = '<strong>PAUTA GENERAL DE ATENCIÓN:</strong><br><br>1. Validar datos del titular de la línea.<br>2. Registrar en <em>Notas</em> el resumen claro de la consulta o solicitud.<br>3. Seleccionar el <strong>CAC/DAC</strong> correspondiente antes de guardar.';
+            }
+        }
+
+        function toggleColaInteraccionApp() {
+            const checked = document.getElementById("appChkCrearCaso").checked;
+            const selCola = document.getElementById("appSelCola");
+            selCola.disabled = !checked;
+            if (!checked) selCola.value = "";
+        }
+
+        function abrirModalCrearInteraccionApp() {
+            document.getElementById("appSelInteraccion").value = "Información";
+            cargarClasesInteraccionApp();
+            ocultarSeccionesRetencionesApp();
+            document.getElementById("appChkCrearCaso").checked = false;
+            toggleColaInteraccionApp();
+            document.getElementById("appTxtNotas").value = "";
+            document.getElementById("appSelCac").value = "";
+            document.getElementById("appPanelReglas").innerHTML = "Seleccione una <strong>Clase</strong> y <strong>Sub Clase</strong> para visualizar las pautas y validaciones obligatorias de atención.";
+            document.getElementById("modalCreacionInteraccionApp").classList.add("open");
+        }
+
+        function cerrarModalCrearInteraccionApp() {
+            document.getElementById("modalCreacionInteraccionApp").classList.remove("open");
+        }
+
+        function guardarInteraccionApp() {
+            const interaccion = document.getElementById("appSelInteraccion").value;
+            const clase = document.getElementById("appSelClase").value;
+            const subClase = document.getElementById("appSelSubClase").value;
+            const servicioAfectado = document.getElementById("appSelServicioAfectado").value;
+            const notas = document.getElementById("appTxtNotas").value.trim();
+            const cac = document.getElementById("appSelCac").value;
+            const crearCaso = document.getElementById("appChkCrearCaso").checked;
+            const cola = document.getElementById("appSelCola").value;
+
+            if (!clase || !subClase) {
+                mostrarToastInteraccion("Validación SIAC", "Debe seleccionar Clase y Sub Clase antes de guardar la interacción.");
+                return;
+            }
+            if ((subClase === "RETENCIONES" || subClase === "GESTIÓN BACK OFFICE - NC") && !servicioAfectado) {
+                mostrarToastInteraccion("Validación SIAC", "Debe seleccionar el Servicio Afectado para la Sub Clase elegida.");
+                return;
+            }
+            if (!notas) {
+                mostrarToastInteraccion("Validación SIAC", "Debe ingresar el detalle de la atención en el campo Notas.");
+                return;
+            }
+            if (!cac) {
+                mostrarToastInteraccion("Validación SIAC", "Debe seleccionar un CAC/DAC.");
+                return;
+            }
+            if (crearCaso && !cola) {
+                mostrarToastInteraccion("Validación SIAC", "Si marcó 'Crear Caso', debe seleccionar una cola de destino.");
+                return;
+            }
+
+            const nuevoId = Math.floor(4400000000 + Math.random() * 90000000).toString();
+            const nuevoCaso = crearCaso ? Math.floor(85000000 + Math.random() * 900000).toString() : "";
+            const ahora = new Date();
+            const fechaFormateada =
+                ahora.toLocaleDateString("es-PE", { day: "2-digit", month: "2-digit", year: "numeric" }) +
+                " " +
+                ahora.toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+            const tipificacionFinal = `${interaccion.toUpperCase()} - ${clase} - ${subClase}`;
+
+            const nuevaInter = {
+                id: nuevoId,
+                fecha: fechaFormateada,
+                tipificacion: tipificacionFinal,
+                login: "PSINSAL",
+                nombre: "PANCHITO",
+                apellido: "SIN SAL",
+                idCaso: nuevoCaso,
+                userProc: "PSINSAL",
+                notas: `${notas.toUpperCase()}${servicioAfectado ? ` | SERVICIO AFECTADO: ${servicioAfectado.toUpperCase()}` : ""} | CAC/DAC: ${cac}`
+            };
+
+            interaccionesAppData.unshift(nuevaInter);
+            renderTablaInteraccionApp();
+            cerrarModalCrearInteraccionApp();
+            const primeraFila = document.querySelector("#tablaInteraccionesAppBody tr");
+            if (primeraFila) {
+                seleccionarFilaInteraccionApp(primeraFila, nuevaInter);
+            }
+            mostrarToastInteraccion(
+                "Interacción Registrada",
+                `La interacción quedó registrada en primer lugar.\n\n• ID Interacción: ${nuevoId}\n• Tipificación: ${tipificacionFinal}` +
+                (nuevoCaso ? `\n• ID Caso generado: ${nuevoCaso}\n• Cola derivada: ${cola}` : "")
+            );
+        }
+
+        function abrirSegundoHtmlInteraccion() {
+            renderTablaInteraccionApp();
+            actualizarRelojInteraccionApp();
+            document.getElementById("modalSegundoHtml").classList.add("open");
+        }
+
+        function cerrarSegundoHtmlInteraccion() {
+            document.getElementById("modalSegundoHtml").classList.remove("open");
+        }
+
+        setInterval(actualizarRelojInteraccionApp, 1000);
     </script>
 </body>
 </html>
